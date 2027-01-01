@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloodlight V2 — Your Windows. At your fingertips.</title>
+  <meta name="description" content="A powerful native Windows productivity launcher inspired by macOS Spotlight. Find apps, files and tools instantly with typo-tolerant fuzzy search and Liquid Glass themes." />
+  <meta name="theme-color" content="#05060B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bloodlight V2 — Native Windows Productivity Launcher" />
+  <meta property="og:description" content="Find apps, files, commands and developer tools instantly with typo-tolerant fuzzy search and a macOS Spotlight-inspired Liquid Glass interface." />
+  <meta property="og:image" content="assets/img/launcher-aurora.png" />
+  <meta property="og:url" content="https://github.com/Notgamer123987/Bloodlight-V2" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/img/bloodlight-icon.png" />
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="assets/img/bloodlight-icon.png" />
+  <link rel="preload" href="assets/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/Inter-Bold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Ambient cursor-responsive lighting layer -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-crimson"></div>
+    <div class="ambient-grid"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Bloodlight V2 home">
+        <img src="assets/img/bloodlight-icon.png" width="32" height="32" alt="" class="brand-icon" />
+        <span class="brand-wordmark">Bloodlight <span class="brand-tag">V2</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
+        <a href="#releases">What's New</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/Notgamer123987/Bloodlight-V2" target="_blank" rel="noopener noreferrer" class="nav-ext">
+          GitHub
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6 3h7v7M13 3 5 11"/></svg>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-nav-install" id="navInstallBtn" href="#download" aria-label="Install Bloodlight V2 for Windows">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 2v8m0 0-3-3m3 3 3-3M2.5 12.5h11"/></svg>
+          <span>Install</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
+        <a href="#releases">What's New</a>
+        <a href="#download">Download Details</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/Notgamer123987/Bloodlight-V2" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a class="btn btn-primary btn-block" id="mobileInstallBtn" href="#download">Install Bloodlight</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Cinematic Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <a class="release-pill" id="heroReleasePill" href="#releases" aria-live="polite">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span id="heroReleaseText">Checking latest release…</span>
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6 4l4 4-4 4"/></svg>
+          </a>
+
+          <p class="hero-eyebrow">Bloodlight V2</p>
+          <h1 class="hero-title">
+            Your Windows.<br />
+            <span class="text-gradient">At your fingertips.</span>
+          </h1>
+          <p class="hero-lead">
+            A powerful productivity launcher that helps you find apps, files and tools instantly — with intelligent search, typo correction and a beautiful macOS-inspired experience.
+          </p>
+
+          <!-- Critical Install CTA Block -->
+          <div class="install-block" id="heroInstallBlock" data-state="loading">
+            <div class="cta-row">
+              <a class="btn btn-primary btn-xl" id="heroInstallBtn" href="#download" aria-disabled="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 3v9.5m0 0-3.8-3.8M10 12.5l3.8-3.8M3.5 16h13"/></svg>
+                <span id="heroInstallLabel">Loading installer…</span>
+              </a>
+              <a class="btn btn-secondary btn-xl" href="#features">Explore features</a>
+            </div>
+
+            <div class="install-meta" id="heroInstallMeta" aria-live="polite">
+              <span class="meta-status">Fetching verified release assets from GitHub…</span>
+            </div>
+
+            <div class="install-sublinks">
+              <a class="sublink" id="heroPortableLink" href="#download" hidden>Download Portable (.zip)</a>
+              <span class="sublink-sep" id="heroPortableSep" hidden aria-hidden="true">·</span>
+              <a class="sublink" href="https://github.com/Notgamer123987/Bloodlight-V2/releases" target="_blank" rel="noopener noreferrer">View all releases</a>
+            </div>
+          </div>
+
+          <!-- Verified Platform Strip -->
+          <ul class="platform-strip" aria-label="Platform details">
+            <li>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M1.5 2.7 7 2v5.4H1.5V2.7zm6.4-.8L14.5 1v6.4H7.9V1.9zM1.5 8.6H7V14l-5.5-.7V8.6zm6.4 0h6.6V15l-6.6-.9V8.6z"/></svg>
+              Windows 10 / 11
+            </li>
+            <li>x64 Architecture</li>
+            <li>.NET 10 Desktop Runtime</li>
+            <li>Native C# / WPF</li>
+          </ul>
+        </div>
+
+        <!-- Hero Live Product Visual -->
+        <div class="hero-visual reveal">
+          <div class="hero-stage">
+            <div class="stage-glow" aria-hidden="true"></div>
+            <div class="stage-window">
+              <div class="stage-topbar" aria-hidden="true">
+                <div class="stage-brand">
+                  <img src="assets/img/bloodlight-icon.png" width="18" height="18" alt="" />
+                  <span>Bloodlight Search</span>
+                </div>
+                <kbd class="kbd-chip">Alt + Space</kbd>
+              </div>
+              <figure class="stage-frame">
+                <img
+                  id="heroThemeImage"
+                  src="assets/img/launcher-aurora.png"
+                  alt="Bloodlight V2 Aurora Liquid Glass launcher showing typo-tolerant search: typing chom ranks Google Chrome first"
+                  width="680"
+                  height="245"
+                  decoding="async"
+                />
+                <figcaption class="sr-only" id="heroThemeCaption">Aurora Liquid Glass theme showing typo-tolerant search results for "chom".</figcaption>
+              </figure>
+              <div class="stage-caption-row">
+                <span class="caption-note" id="heroThemeNote">Real screenshot · Aurora Liquid Glass · Typing “chom” finds Google Chrome</span>
+                <div class="theme-switcher" role="tablist" aria-label="Preview launcher themes">
+                  <button type="button" class="theme-chip is-active" role="tab" aria-selected="true" data-theme="aurora" data-src="assets/img/launcher-aurora.png" data-note="Real screenshot · Aurora Liquid Glass · Typing “chom” finds Google Chrome" data-alt="Bloodlight V2 Aurora Liquid Glass launcher showing typo-tolerant search for chom finding Google Chrome">Aurora</button>
+                  <button type="button" class="theme-chip" role="tab" aria-selected="false" data-theme="dark" data-src="assets/img/launcher-dark.png" data-note="Real screenshot · Dark Liquid Glass · Clean macOS-inspired contrast" data-alt="Bloodlight V2 Dark Liquid Glass launcher showing Google Chrome and Chrome Remote Desktop results">Dark</button>
+                  <button type="button" class="theme-chip" role="tab" aria-selected="false" data-theme="blood" data-src="assets/img/launcher-blood.png" data-note="Real screenshot · Blood Theme · Crimson obsidian Liquid Glass" data-alt="Bloodlight V2 Blood crimson Liquid Glass launcher showing Google Chrome result">Blood</button>
+                  <button type="button" class="theme-chip" role="tab" aria-selected="false" data-theme="transparent" data-src="assets/img/launcher-transparent.png" data-note="Real screenshot · Transparent Glass · Real-time blurred desktop backdrop" data-alt="Bloodlight V2 Transparent Liquid Glass empty search bar">Transparent</button>
+                  <button type="button" class="theme-chip" role="tab" aria-selected="false" data-theme="light" data-src="assets/img/launcher-light.png" data-note="Real screenshot · Light Glass · Airy frosted search pill" data-alt="Bloodlight V2 Light Liquid Glass empty search bar">Light</button>
+                </div>
+              </div>
+            </div>
+            <!-- Floating subtle secondary badge -->
+            <div class="float-badge" aria-hidden="true">
+              <img src="assets/img/bloodlight-icon.png" width="36" height="36" alt="" />
+              <div>
+                <strong>22 / 22</strong>
+                <span>unit tests passing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#preview" class="scroll-cue" aria-label="Scroll to product showcase">
+        <span>Scroll to explore</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4"/></svg>
+      </a>
+    </section>
+
+    <!-- Product Showcase Gallery -->
+    <section class="section showcase" id="preview">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">Real Application Screenshots</p>
+          <h2 class="section-title">Designed to disappear.<br />Built to feel native.</h2>
+          <p class="section-desc">
+            Every preview below is a genuine capture of Bloodlight V2 running natively on Windows 11 with WPF, DWM, and real-time Liquid Glass blur — zero mockups.
+          </p>
+        </div>
+
+        <div class="showcase-shell reveal">
+          <div class="showcase-tabs" role="tablist" aria-label="Bloodlight V2 screenshots">
+            <button type="button" class="sc-tab is-active" role="tab" aria-selected="true" data-index="0">Launcher · Aurora</button>
+            <button type="button" class="sc-tab" role="tab" aria-selected="false" data-index="1">Fuzzy Search · Dark</button>
+            <button type="button" class="sc-tab" role="tab" aria-selected="false" data-index="2">Blood Theme</button>
+            <button type="button" class="sc-tab" role="tab" aria-selected="false" data-index="3">Settings · General</button>
+            <button type="button" class="sc-tab" role="tab" aria-selected="false" data-index="4">Settings · Appearance</button>
+            <button type="button" class="sc-tab" role="tab" aria-selected="false" data-index="5">Transparent Glass</button>
+          </div>
+
+          <div class="showcase-viewport">
+            <div class="showcase-backdrop" aria-hidden="true"></div>
+            <button type="button" class="showcase-zoom-btn" id="showcaseZoomBtn" aria-label="Enlarge screenshot">
+              <img
+                id="showcaseImg"
+                src="assets/img/launcher-aurora.png"
+                alt="Bloodlight V2 launcher in Aurora Liquid Glass theme"
+                loading="lazy"
+              />
+              <span class="zoom-hint" aria-hidden="true">Click to enlarge</span>
+            </button>
+          </div>
+
+          <div class="showcase-footer">
+            <div>
+              <h3 id="showcaseTitle">Launcher — Aurora Liquid Glass</h3>
+              <p id="showcaseDesc">Real-time behind-window blur with rounded corners, bundled Inter typography, and typo-tolerant ranking showing Google Chrome #1 for “chom”.</p>
+            </div>
+            <div class="showcase-nav">
+              <button type="button" class="icon-btn" id="scPrev" aria-label="Previous screenshot">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M10 3.5L5.5 8l4.5 4.5"/></svg>
+              </button>
+              <span class="sc-counter" id="scCounter">1 / 6</span>
+              <button type="button" class="icon-btn" id="scNext" aria-label="Next screenshot">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5L10.5 8 6 12.5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Feature Storytelling -->
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">Capabilities</p>
+          <h2 class="section-title">Everything you reach for.<br />One keystroke away.</h2>
+          <p class="section-desc">
+            Keep your hands on the keyboard. Bloodlight V2 keeps the main launcher ultra-minimal while packing serious Windows productivity tools behind simple prefixes.
+          </p>
+        </div>
+
+        <!-- Editorial Split 1: Intelligent Search -->
+        <article class="split-feature reveal">
+          <div class="split-text">
+            <span class="tag-verified">Verified in V2.0.0</span>
+            <h3>Intelligent, typo-tolerant search</h3>
+            <p>
+              Type fast, make mistakes, still land on the right result. Bloodlight combines Damerau-Levenshtein edit distance, prefix matching, token scoring, and aliases across a local SQLite (WAL) index.
+            </p>
+            <ul class="check-list">
+              <li>Installed applications, Start Menu &amp; Desktop shortcuts</li>
+              <li>Files, folders, browser bookmarks &amp; running windows</li>
+              <li>Built-in calculator, unit converter &amp; web search (<code>?</code>)</li>
+              <li>Sub-second local lookup — works completely offline</li>
+            </ul>
+            <div class="example-pairs" aria-label="Typo correction examples">
+              <span><code>chom</code> → Google Chrome</span>
+              <span><code>vscode</code> → Visual Studio Code</span>
+              <span><code>notepd</code> → Notepad</span>
+            </div>
+          </div>
+          <div class="split-visual">
+            <div class="visual-frame">
+              <img src="assets/img/launcher-dark.png" alt="Bloodlight V2 dark theme returning Google Chrome #1 when user types chom" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Editorial Split 2: Settings & Themes -->
+        <article class="split-feature is-reversed reveal">
+          <div class="split-text">
+            <span class="tag-verified">Verified in V2.0.0</span>
+            <h3>Obsidian Settings.<br />Six Liquid Glass themes.</h3>
+            <p>
+              Your search bar stays clean and distraction-free. Press <kbd>Ctrl</kbd> + <kbd>,</kbd> to open the separate frameless Settings app with 12 organized sections — from hotkey and startup tuning to opacity, blur, and accent customization.
+            </p>
+            <div class="theme-dots" aria-label="Available themes">
+              <span><i style="--c:#e5e7eb"></i>Light</span>
+              <span><i style="--c:#e11d48"></i>Blood</span>
+              <span><i style="--c:#64748b"></i>Transparent</span>
+              <span><i style="--c:#1f2937"></i>Dark</span>
+              <span><i style="--c:linear-gradient(135deg,#7c3aed,#22d3ee)"></i>Aurora</span>
+              <span><i style="--c:linear-gradient(135deg,#e5e7eb 50%,#1f2937 50%)"></i>System</span>
+            </div>
+          </div>
+          <div class="split-visual">
+            <div class="visual-frame frame-settings">
+              <img src="assets/img/settings-general.png" alt="Bloodlight V2 frameless dark obsidian and crimson Settings window showing General preferences" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Open Typographic Band: Daily Utilities -->
+        <div class="editorial-band reveal">
+          <div class="band-item">
+            <div class="band-meta"><kbd>Shift + Space</kbd></div>
+            <h3>Quick Look</h3>
+            <p>Preview supported files in a sleek native popup window without launching another heavy application.</p>
+          </div>
+          <div class="band-item">
+            <div class="band-meta"><code>clip:</code></div>
+            <h3>Clipboard Manager</h3>
+            <p>Search and reuse previous clipboard entries right from the launcher whenever you need them.</p>
+          </div>
+          <div class="band-item">
+            <div class="band-meta"><code>&gt;</code></div>
+            <h3>Command Palette</h3>
+            <p>Lock PC, take screenshots, open Terminal or Task Manager, check <code>ipconfig</code>, start Focus timer, or run guarded power commands with confirmation.</p>
+          </div>
+          <div class="band-item">
+            <div class="band-meta"><code>:</code> / <code>emoji:</code></div>
+            <h3>Emoji Picker</h3>
+            <p>Search and copy emoji quickly without leaving the keyboard or breaking your flow.</p>
+          </div>
+        </div>
+
+        <!-- Developer Toolbox Interactive Prefix Strip -->
+        <div class="toolbox-panel reveal">
+          <div class="toolbox-head">
+            <div>
+              <span class="tag-verified">Developer Toolbox · Click any prefix to copy</span>
+              <h3>Utilities built right into your search bar</h3>
+            </div>
+            <p>No browser tabs. No throwaway websites. Just type the prefix and press <kbd>Enter</kbd> to copy the output.</p>
+          </div>
+          <div class="prefix-grid" role="list">
+            <button type="button" class="prefix-chip" data-copy="uuid" role="listitem"><code>uuid</code><span>Generate UUID v4</span></button>
+            <button type="button" class="prefix-chip" data-copy="ts" role="listitem"><code>ts</code><span>Current Unix timestamp</span></button>
+            <button type="button" class="prefix-chip" data-copy="b64:hello" role="listitem"><code>b64:</code><span>Base64 encode</span></button>
+            <button type="button" class="prefix-chip" data-copy="unb64:" role="listitem"><code>unb64:</code><span>Base64 decode</span></button>
+            <button type="button" class="prefix-chip" data-copy="sha256:bloodlight" role="listitem"><code>sha256:</code><span>SHA-256 digest</span></button>
+            <button type="button" class="prefix-chip" data-copy="sha512:" role="listitem"><code>sha512:</code><span>SHA-512 digest</span></button>
+            <button type="button" class="prefix-chip" data-copy="json:{&quot;a&quot;:1}" role="listitem"><code>json:</code><span>Pretty-print JSON</span></button>
+            <button type="button" class="prefix-chip" data-copy="url:" role="listitem"><code>url:</code><span>URL encode / decode</span></button>
+            <button type="button" class="prefix-chip" data-copy="port:3000" role="listitem"><code>port:</code><span>Check local TCP port</span></button>
+            <button type="button" class="prefix-chip" data-copy="color:#0A84FF" role="listitem"><code>color:</code><span>Hex → RGB converter</span></button>
+            <button type="button" class="prefix-chip" data-copy="gh:bloodlight" role="listitem"><code>gh:</code><span>Search GitHub</span></button>
+            <button type="button" class="prefix-chip" data-copy="len:hello" role="listitem"><code>len:</code><span>Character count</span></button>
+          </div>
+          <p class="copy-toast" id="copyToast" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- Asymmetric Power Features -->
+        <div class="power-grid reveal">
+          <article class="power-primary">
+            <span class="tag-verified">Works Offline · API Key Optional</span>
+            <h3>AI Assistant</h3>
+            <p>
+              Built-in offline natural-language intent parsing understands queries like <em>“show apps consuming the most RAM”</em>, <em>“find largest files on D drive”</em>, <em>“recent PDFs”</em>, <em>“start focus”</em>, or <em>“lock PC”</em> — with <strong>no API key required</strong>.
+            </p>
+            <p class="muted-note">
+              Need full chat responses? Configure any OpenAI-compatible HTTP endpoint, model, and key inside Settings → AI.
+            </p>
+          </article>
+          <div class="power-secondary">
+            <article class="power-row">
+              <code>wf:</code>
+              <div>
+                <h4>Workflow Chains</h4>
+                <p>Run configured multi-step automation sequences (such as <em>Start Coding</em>) from one command.</p>
+              </div>
+            </article>
+            <article class="power-row">
+              <code>sys</code> / <code>ram</code>
+              <div>
+                <h4>System Monitor</h4>
+                <p>Inspect live CPU/RAM metrics and top memory-consuming processes right inside search results.</p>
+              </div>
+            </article>
+            <article class="power-row">
+              <code>SSH</code> / <code>RDP</code>
+              <div>
+                <h4>Remote Connections</h4>
+                <p>Save connection profiles and launch Windows OpenSSH (<code>ssh.exe</code>) or Remote Desktop (<code>mstsc.exe</code>). Credentials stay in Windows Credential Manager / SSH agent.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Honest Roadmap Note -->
+        <div class="roadmap-note reveal">
+          <span class="tag-planned">Planned / Not yet in V2.0.0</span>
+          <p>
+            <strong>Device Transfer</strong> (LAN file sharing) and <strong>Quick Translate</strong> are not included in the current V2.0.0 release. Follow progress or request features on <a href="https://github.com/Notgamer123987/Bloodlight-V2/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">Get Started in Under a Minute</p>
+          <h2 class="section-title">Three steps to faster Windows.</h2>
+        </div>
+
+        <ol class="steps-row reveal">
+          <li class="step-item">
+            <span class="step-num">01</span>
+            <h3>Download</h3>
+            <p>Click <strong>Install Bloodlight</strong> to download the verified Windows x64 installer (<code>.exe</code>) directly from GitHub Releases — or pick the portable ZIP.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">02</span>
+            <h3>Install</h3>
+            <p>Run the Inno Setup wizard. It supports per-user install (no admin required), optional Desktop icon, and optional Launch on Windows startup.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">03</span>
+            <h3>Launch</h3>
+            <p>Press <kbd>Alt</kbd> + <kbd>Space</kbd> anywhere on Windows to summon Bloodlight Search. Customize hotkey and themes anytime with <kbd>Ctrl</kbd> + <kbd>,</kbd>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Live Release Information / What's New -->
+    <section class="section releases" id="releases">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">Live from GitHub Releases</p>
+          <h2 class="section-title">What's new in Bloodlight</h2>
+        </div>
+
+        <div class="release-card reveal" id="releasePanel" data-state="loading">
+          <div class="release-header">
+            <div>
+              <div class="release-badges">
+                <span class="rel-tag" id="relTag">Loading…</span>
+                <span class="rel-date" id="relDate"></span>
+              </div>
+              <h3 id="relTitle">Fetching latest release notes from GitHub…</h3>
+            </div>
+            <div class="release-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="relRetryBtn" hidden>Retry</button>
+              <a class="btn btn-ghost btn-sm" id="relPageLink" href="https://github.com/Notgamer123987/Bloodlight-V2/releases" target="_blank" rel="noopener noreferrer">
+                Open on GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="release-body" id="relBody" aria-live="polite">
+            <div class="skeleton-lines" aria-hidden="true">
+              <div class="skel"></div>
+              <div class="skel short"></div>
+              <div class="skel"></div>
+            </div>
+          </div>
+
+          <div class="release-assets" id="relAssets" hidden></div>
+
+          <div class="release-footer" id="relPreviousWrap" hidden>
+            <a href="https://github.com/Notgamer123987/Bloodlight-V2/releases" target="_blank" rel="noopener noreferrer">
+              View all releases &amp; changelog history →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Download Details -->
+    <section class="section download-details" id="download">
+      <div class="container">
+        <div class="download-layout reveal">
+          <div class="download-cta-panel">
+            <img src="assets/img/bloodlight-icon.png" width="64" height="64" alt="Bloodlight V2 icon" class="dl-icon" />
+            <h2>Ready for a faster Windows?</h2>
+            <p class="dl-sub">Direct download from GitHub Releases — no third-party mirrors, no telemetry trackers, no fake installers.</p>
+
+            <div class="dl-buttons">
+              <a class="btn btn-primary btn-xl btn-block" id="dlInstallBtn" href="https://github.com/Notgamer123987/Bloodlight-V2/releases" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 3v9.5m0 0-3.8-3.8M10 12.5l3.8-3.8M3.5 16h13"/></svg>
+                <span id="dlInstallLabel">Loading installer…</span>
+              </a>
+              <a class="btn btn-secondary btn-lg btn-block" id="dlPortableBtn" href="https://github.com/Notgamer123987/Bloodlight-V2/releases" hidden>
+                <span id="dlPortableLabel">Download Portable</span>
+              </a>
+            </div>
+            <p class="dl-note" id="dlStatusNote" aria-live="polite">Checking verified Windows assets…</p>
+          </div>
+
+          <div class="spec-panel">
+            <h3>Verified Download &amp; Build Details</h3>
+            <dl class="spec-list">
+              <div>
+                <dt>Latest Version</dt>
+                <dd id="specVersion">—</dd>
+              </div>
+              <div>
+                <dt>Installer File</dt>
+                <dd id="specExeName">—</dd>
+              </div>
+              <div>
+                <dt>Installer Size</dt>
+                <dd id="specExeSize">—</dd>
+              </div>
+              <div>
+                <dt>Portable ZIP</dt>
+                <dd id="specZipInfo">—</dd>
+              </div>
+              <div>
+                <dt>Architecture</dt>
+                <dd>x64 (<code>win-x64</code>)</dd>
+              </div>
+              <div>
+                <dt>Supported OS</dt>
+                <dd>Windows 10 &amp; Windows 11</dd>
+              </div>
+              <div>
+                <dt>Runtime</dt>
+                <dd>Framework-dependent — requires <strong>.NET 10 Desktop Runtime</strong></dd>
+              </div>
+              <div class="spec-full">
+                <dt>Installer SHA-256</dt>
+                <dd class="hash-row">
+                  <code id="specExeHash">Loading from GitHub API…</code>
+                  <button type="button" class="copy-mini" id="copyHashBtn" hidden>Copy</button>
+                </dd>
+              </div>
+              <div class="spec-full">
+                <dt>Source Code</dt>
+                <dd>
+                  <a href="https://github.com/Notgamer123987/Bloodlight-V2" target="_blank" rel="noopener noreferrer">github.com/Notgamer123987/Bloodlight-V2</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head reveal">
+          <p class="section-kicker">FAQ</p>
+          <h2 class="section-title">Common questions</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>What is Bloodlight V2?</summary>
+            <p>Bloodlight V2 (<code>Bloodlight-CS</code>) is a native Windows productivity launcher built with C#, .NET 10, WPF, Win32, DWM, and SQLite. It brings a compact macOS Spotlight-inspired Liquid Glass search bar to Windows with fuzzy search, developer utilities, commands, workflows, and a redesigned Settings window.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I install it?</summary>
+            <p>Click <strong>Install Bloodlight</strong> above to download the Inno Setup installer (<code>.exe</code>) from the latest GitHub Release, then run it. By default it installs per-user (no administrator prompt required) and lets you optionally add a Desktop icon and launch automatically when Windows starts.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is there a portable version?</summary>
+            <p>Yes. When published in the release, click <strong>Download Portable</strong> to get the <code>win-x64.zip</code> archive. Extract all files into a folder and run <code>Bloodlight.exe</code> — no installer required.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which Windows versions and runtime are supported?</summary>
+            <p>Bloodlight V2 targets 64-bit (<code>x64</code>) <strong>Windows 10</strong> and <strong>Windows 11</strong>. Because the current release is published as a framework-dependent build (<code>--self-contained false</code>), you need the <strong>.NET 10 Desktop Runtime</strong> installed on your PC.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does search work offline?</summary>
+            <p>Yes. Application, file, folder, bookmark, and running-window search run entirely against a local SQLite (WAL) database, and the calculator, unit converter, clipboard history, command palette, emoji picker, and developer toolbox all work offline. Only web searches (<code>?</code> / <code>gh:</code>) and optional cloud AI requests go online.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does AI require an API key?</summary>
+            <p>No. Bloodlight includes an offline natural-language intent parser for common commands (top RAM apps, largest files, recent PDFs, focus timer, lock PC, task manager) with zero API key needed. Configuring an OpenAI-compatible API URL and key in Settings → AI is completely optional.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where are settings stored?</summary>
+            <p>Your preferences are stored locally in <code>%LOCALAPPDATA%\Bloodlight-CS\settings.json</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I update Bloodlight?</summary>
+            <p>Visit this site or the <a href="https://github.com/Notgamer123987/Bloodlight-V2/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> page to download the newest installer and run it over your existing installation. Your settings in <code>%LOCALAPPDATA%\Bloodlight-CS\settings.json</code> are preserved.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How can I report a bug or request a feature?</summary>
+            <p>Open a new issue on <a href="https://github.com/Notgamer123987/Bloodlight-V2/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> with your Windows version, Bloodlight version, and steps to reproduce.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img src="assets/img/bloodlight-icon.png" width="32" height="32" alt="" class="brand-icon" />
+          <span class="brand-wordmark">Bloodlight <span class="brand-tag">V2</span></span>
+        </a>
+        <p>Your Windows. At your fingertips. Built natively with .NET 10 &amp; WPF.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Project</h4>
+          <a href="#features">Features</a>
+          <a href="#preview">Screenshots</a>
+          <a href="#download">Download</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>GitHub</h4>
+          <a href="https://github.com/Notgamer123987/Bloodlight-V2" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a href="https://github.com/Notgamer123987/Bloodlight-V2/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/Notgamer123987/Bloodlight-V2/issues" target="_blank" rel="noopener noreferrer">Issues &amp; Bug Reports</a>
+          <a href="https://github.com/Notgamer123987/Bloodlight-V2#readme" target="_blank" rel="noopener noreferrer">Documentation</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="yearNow">2027</span> Bloodlight V2 · Notgamer123987. Independent Windows productivity launcher.</p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Accessible Screenshot Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </dialog>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
