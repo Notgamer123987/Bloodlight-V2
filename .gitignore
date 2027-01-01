@@ -1,0 +1,27 @@
+# .NET build outputs
+**/bin/
+**/obj/
+publish/
+dist/
+*.user
+*.suo
+*.cache
+*.log
+*.pdb
+*.tmp
+
+# Visual Studio / VS Code / Rider
+.vs/
+.vscode/
+.idea/
+
+# Runtime databases & local state
+*.db
+*.db-wal
+*.db-shm
+settings.json
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

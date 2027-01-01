@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Bloodlight.AI/Bloodlight.AI.csproj" />
+    <Project Path="src/Bloodlight.App/Bloodlight.App.csproj" />
+    <Project Path="src/Bloodlight.Core/Bloodlight.Core.csproj" />
+    <Project Path="src/Bloodlight.Features/Bloodlight.Features.csproj" />
+    <Project Path="src/Bloodlight.Indexing/Bloodlight.Indexing.csproj" />
+    <Project Path="src/Bloodlight.Infrastructure/Bloodlight.Infrastructure.csproj" />
+    <Project Path="src/Bloodlight.Networking/Bloodlight.Networking.csproj" />
+    <Project Path="src/Bloodlight.Search/Bloodlight.Search.csproj" />
+    <Project Path="src/Bloodlight.Settings/Bloodlight.Settings.csproj" />
+    <Project Path="src/Bloodlight.Workflows/Bloodlight.Workflows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Bloodlight.Tests/Bloodlight.Tests.csproj" />
+  </Folder>
+</Solution>

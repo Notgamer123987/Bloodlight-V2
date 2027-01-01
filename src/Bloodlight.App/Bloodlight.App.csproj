@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Bloodlight</AssemblyName>
+    <RootNamespace>Bloodlight.App</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Bloodlight</Product>
+    <Description>Fast macOS Spotlight-inspired native Windows productivity launcher</Description>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="..\..\assets\app.ico" Link="app.ico" />
+    <Resource Include="..\..\assets\app_icon.png" Link="app_icon.png" />
+    <Resource Include="..\..\assets\Fonts\Inter-Regular.ttf" Link="Fonts\Inter-Regular.ttf" />
+    <Resource Include="..\..\assets\Fonts\Inter-Medium.ttf" Link="Fonts\Inter-Medium.ttf" />
+    <Resource Include="..\..\assets\Fonts\Inter-SemiBold.ttf" Link="Fonts\Inter-SemiBold.ttf" />
+    <Resource Include="..\..\assets\Fonts\Inter-Bold.ttf" Link="Fonts\Inter-Bold.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Bloodlight.Core\Bloodlight.Core.csproj" />
+    <ProjectReference Include="..\Bloodlight.Settings\Bloodlight.Settings.csproj" />
+    <ProjectReference Include="..\Bloodlight.Search\Bloodlight.Search.csproj" />
+    <ProjectReference Include="..\Bloodlight.Indexing\Bloodlight.Indexing.csproj" />
+    <ProjectReference Include="..\Bloodlight.Infrastructure\Bloodlight.Infrastructure.csproj" />
+    <ProjectReference Include="..\Bloodlight.Features\Bloodlight.Features.csproj" />
+    <ProjectReference Include="..\Bloodlight.Workflows\Bloodlight.Workflows.csproj" />
+    <ProjectReference Include="..\Bloodlight.Networking\Bloodlight.Networking.csproj" />
+    <ProjectReference Include="..\Bloodlight.AI\Bloodlight.AI.csproj" />
+  </ItemGroup>
+</Project>
